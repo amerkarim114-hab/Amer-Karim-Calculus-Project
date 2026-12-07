@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const { $, f4, esc, redraws, links, initThemes, card, ctxOf, axes, curve, dot, text, autoRange, css } = AK;
+  const sg = v => (v < 0 ? ' − ' + f4(-v) : ' + ' + f4(v));
   links('calculus');
   function run() {
     const el = $('cards'); let ast;
@@ -20,7 +21,7 @@
     h += card('١) الاشتقاق', 'الدالة قابلة للاشتقاق عند النقطة (لا كسر مقامه صفر ولا جذر سالب)', 'حدد القاعدة: مجموع، حاصل ضرب، قسمة، تركيب',
       '<p dir="ltr">f′(x) = <b>' + esc(MC.toStr(d)) + '</b></p><p dir="ltr">f″(x) = ' + esc(MC.toStr(d2)) + '</p>', [['f معرفة عند x₀', isFinite(y0)], ['f′ معرفة عند x₀', isFinite(m)]]);
     h += card('٢) المماس والعمودي', 'المماس: f′(x₀) موجودة. العمودي: f′(x₀) ≠ 0', 'الميل = f′(x₀) ثم y − y₀ = m(x − x₀)',
-      isFinite(m) ? '<p dir="ltr">y = <b>' + f4(m) + 'x + ' + f4(y0 - m * x0) + '</b> (المماس)</p>' + (Math.abs(m) > 1e-9 ? '<p dir="ltr">y = ' + f4(-1 / m) + 'x + ' + f4(y0 + x0 / m) + ' (العمودي)</p>' : '<p>المماس أفقي، العمودي x = ' + x0 + '</p>') : '<p>غير معرف.</p>',
+      isFinite(m) ? '<p dir="ltr">y = <b>' + f4(m) + 'x' + sg(y0 - m * x0) + '</b> (المماس)</p>' + (Math.abs(m) > 1e-9 ? '<p dir="ltr">y = ' + f4(-1 / m) + 'x' + sg(y0 + x0 / m) + ' (العمودي)</p>' : '<p>المماس أفقي، العمودي x = ' + x0 + '</p>') : '<p>غير معرف.</p>',
       [['f′(x₀) = ' + f4(m), isFinite(m)]]);
     // monotonic
     const pts = [lo].concat(cp.map(p => p.x).filter(v => v > lo + 1e-6 && v < hi - 1e-6), [hi]); let seg = [];
